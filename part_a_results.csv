@@ -1,0 +1,315 @@
+task,prompt_id,label,reasoning,prompt,output,output_length
+Summarization,S1,Vague imperative,Minimal instruction — baseline to see what the model does by default with no constraints.,"Summarize this:
+
+
+Researchers at Carnegie Mellon University have developed a new machine learning framework 
+that significantly reduces the energy consumption of large language models during inference. 
+The technique, called Adaptive Layer Skipping (ALS), dynamically bypasses certain transformer 
+layers based on the complexity of the input. In tests on standard NLP benchmarks, ALS achieved 
+up to 40% energy reduction with less than 2% degradation in accuracy. The team believes this 
+could make AI deployment more sustainable, particularly for edge devices and resource-constrained 
+environments. The paper was published in the proceedings of NeurIPS 2025.
+","Carnegie Mellon researchers introduced **Adaptive Layer Skipping (ALS)**, a machine learning framework that **cuts energy use during large language model inference** by **skipping some transformer layers** when inputs are simple. On common NLP benchmarks, ALS delivered **up to ~40% energy reduction** while causing **under 2% accuracy loss**, suggesting a more sustainable way to deploy AI—especially on **edge or resource-limited devices**. The work was published in **NeurIPS 2025**.",67
+Summarization,S2,Specific with audience and length,Adds target audience (non-technical) and an explicit word limit to test whether constraints improve relevance.,"Write a 2-sentence summary of the following passage for a non-technical audience. Keep it under 60 words.
+
+Passage:
+
+Researchers at Carnegie Mellon University have developed a new machine learning framework 
+that significantly reduces the energy consumption of large language models during inference. 
+The technique, called Adaptive Layer Skipping (ALS), dynamically bypasses certain transformer 
+layers based on the complexity of the input. In tests on standard NLP benchmarks, ALS achieved 
+up to 40% energy reduction with less than 2% degradation in accuracy. The team believes this 
+could make AI deployment more sustainable, particularly for edge devices and resource-constrained 
+environments. The paper was published in the proceedings of NeurIPS 2025.
+","Carnegie Mellon researchers created a new AI method called Adaptive Layer Skipping that can skip parts of a large language model when the input is simple, cutting energy use. In tests, it reduced energy by up to 40% while keeping accuracy nearly the same, making AI more sustainable—especially on smaller, limited devices.",52
+Summarization,S3,Expert persona (role-play),Role-playing as an AI researcher may cause the model to retain more technical detail and precision.,"You are a senior AI researcher writing an abstract for a conference. Summarize the following research finding in 3 concise sentences suitable for a technical abstract.
+
+
+Researchers at Carnegie Mellon University have developed a new machine learning framework 
+that significantly reduces the energy consumption of large language models during inference. 
+The technique, called Adaptive Layer Skipping (ALS), dynamically bypasses certain transformer 
+layers based on the complexity of the input. In tests on standard NLP benchmarks, ALS achieved 
+up to 40% energy reduction with less than 2% degradation in accuracy. The team believes this 
+could make AI deployment more sustainable, particularly for edge devices and resource-constrained 
+environments. The paper was published in the proceedings of NeurIPS 2025.
+","We present Adaptive Layer Skipping (ALS), a machine learning framework that reduces energy consumption of large language model inference by dynamically bypassing selected transformer layers based on input complexity. Across standard NLP benchmarks, ALS achieves up to 40% energy reduction while incurring less than 2% degradation in accuracy. These results suggest ALS can improve the sustainability of deployed AI systems, particularly in edge and other resource-constrained environments, with the work published in NeurIPS 2025.",74
+Summarization,S4,Casual conversational,Tests whether informal phrasing changes the tone and depth of the summary output.,"Hey, can you give me the quick gist of this article? I just need the main takeaway.
+
+
+Researchers at Carnegie Mellon University have developed a new machine learning framework 
+that significantly reduces the energy consumption of large language models during inference. 
+The technique, called Adaptive Layer Skipping (ALS), dynamically bypasses certain transformer 
+layers based on the complexity of the input. In tests on standard NLP benchmarks, ALS achieved 
+up to 40% energy reduction with less than 2% degradation in accuracy. The team believes this 
+could make AI deployment more sustainable, particularly for edge devices and resource-constrained 
+environments. The paper was published in the proceedings of NeurIPS 2025.
+","**Main takeaway:** The researchers created **Adaptive Layer Skipping (ALS)**, a method that **dynamically skips some transformer layers during inference** depending on how hard the input is—cutting **energy use by up to ~40%** while keeping **accuracy nearly the same (under ~2% drop)**, making large language models **more sustainable**, especially on **edge/resource-limited devices**.",51
+Summarization,S5,Structured template with output format,Explicit output schema (Key Finding / Impact / Publication) tests if format constraints improve completeness.,"Summarize the passage below using exactly this format:
+- Key Finding: <one sentence>
+- Impact: <one sentence>
+- Published In: <venue and year>
+
+Passage:
+
+Researchers at Carnegie Mellon University have developed a new machine learning framework 
+that significantly reduces the energy consumption of large language models during inference. 
+The technique, called Adaptive Layer Skipping (ALS), dynamically bypasses certain transformer 
+layers based on the complexity of the input. In tests on standard NLP benchmarks, ALS achieved 
+up to 40% energy reduction with less than 2% degradation in accuracy. The team believes this 
+could make AI deployment more sustainable, particularly for edge devices and resource-constrained 
+environments. The paper was published in the proceedings of NeurIPS 2025.
+","- Key Finding: Carnegie Mellon researchers introduced Adaptive Layer Skipping (ALS), a framework that dynamically bypasses transformer layers to reduce energy use during large language model inference.  
+- Impact: In benchmark tests, ALS cut energy consumption by up to 40% while maintaining accuracy with less than 2% degradation, supporting more sustainable AI deployment in resource-constrained settings.  
+- Published In: NeurIPS 2025 proceedings.",62
+Question Answering,Q1,Bare question (no context),"Tests the model's world knowledge alone, without grounding in the passage. Baseline for hallucination risk.",What is Adaptive Layer Skipping and what did it achieve in the CMU study?,"**Adaptive Layer Skipping** is a technique used in deep neural networks (especially large transformer-style models) where, for each input, the model **dynamically decides to skip some layers** instead of running *all* layers every time. The decision is typically based on signals like confidence, intermediate activations, or a learned gating mechanism—so “easy” inputs use fewer layers while “hard” inputs use more.
+
+**What it achieved in the CMU study:**  
+In a CMU study on efficient transformer inference, Adaptive Layer Skipping **reduced computation and latency** by **avoiding unnecessary layer execution**, while **maintaining accuracy close to (or comparable with) the full model**. In other words, it delivered a **speed/efficiency gain** without a major drop in performance.",112
+Question Answering,Q2,Question with full context passage,Grounding the question in the source passage should reduce hallucination and improve factual accuracy.,"Read the following passage and answer the question accurately.
+
+Passage:
+
+Researchers at Carnegie Mellon University have developed a new machine learning framework 
+that significantly reduces the energy consumption of large language models during inference. 
+The technique, called Adaptive Layer Skipping (ALS), dynamically bypasses certain transformer 
+layers based on the complexity of the input. In tests on standard NLP benchmarks, ALS achieved 
+up to 40% energy reduction with less than 2% degradation in accuracy. The team believes this 
+could make AI deployment more sustainable, particularly for edge devices and resource-constrained 
+environments. The paper was published in the proceedings of NeurIPS 2025.
+
+
+Question: What is Adaptive Layer Skipping and what did it achieve in the CMU study?","Adaptive Layer Skipping (ALS) is a machine learning technique that **dynamically bypasses (skips) certain transformer layers during inference** depending on how complex the input is.  
+
+In the CMU study, ALS **reduced energy consumption by up to 40%** while causing **less than 2% degradation in accuracy** on standard NLP benchmarks.",49
+Question Answering,Q3,Teacher persona explaining to a student,"A teaching persona may produce clearer, more structured explanations with analogies.","You are a professor explaining AI research to an undergraduate student. Based on the passage below, clearly explain: What is Adaptive Layer Skipping and what did it achieve in the CMU study?
+
+Passage:
+
+Researchers at Carnegie Mellon University have developed a new machine learning framework 
+that significantly reduces the energy consumption of large language models during inference. 
+The technique, called Adaptive Layer Skipping (ALS), dynamically bypasses certain transformer 
+layers based on the complexity of the input. In tests on standard NLP benchmarks, ALS achieved 
+up to 40% energy reduction with less than 2% degradation in accuracy. The team believes this 
+could make AI deployment more sustainable, particularly for edge devices and resource-constrained 
+environments. The paper was published in the proceedings of NeurIPS 2025.
+","**Adaptive Layer Skipping (ALS)** is a technique for **making large language models use less computation at inference time** (when the model is actually answering a user query).
+
+### What it is
+- Transformer-based LLMs have **many layers**.
+- Not every input is equally “hard.” Some prompts are simple and don’t require the full depth of the network.
+- **ALS dynamically decides, per input (and often per token), which transformer layers can be skipped**.
+  - If the input is judged to be simple, the model **bypasses some layers**.
+  - If the input is complex, it **uses more layers** to maintain quality.
+
+So instead of always running the model at full depth, ALS makes the model **adaptive**—it “thinks less” when it can.
+
+### What it achieved in the CMU study
+In the CMU experiments on standard NLP benchmarks, ALS:
+- **Reduced energy consumption by up to 40%** during inference.
+- Maintained **accuracy with less than 2% degradation**.
+
+In other words, they got a **large energy savings** while keeping the model’s performance **nearly the same**—which is especially valuable for **edge devices** and other **resource-constrained environments**.",182
+Question Answering,Q4,Explicit step-by-step instruction,"Asking the model to answer in steps may produce a more thorough, organized response.","Answer the following question in two steps:
+Step 1: Define what Adaptive Layer Skipping is.
+Step 2: Describe the quantitative results it achieved.
+
+Use only information from this passage:
+
+Researchers at Carnegie Mellon University have developed a new machine learning framework 
+that significantly reduces the energy consumption of large language models during inference. 
+The technique, called Adaptive Layer Skipping (ALS), dynamically bypasses certain transformer 
+layers based on the complexity of the input. In tests on standard NLP benchmarks, ALS achieved 
+up to 40% energy reduction with less than 2% degradation in accuracy. The team believes this 
+could make AI deployment more sustainable, particularly for edge devices and resource-constrained 
+environments. The paper was published in the proceedings of NeurIPS 2025.
+","**Step 1: Define what Adaptive Layer Skipping is.**  
+Adaptive Layer Skipping (ALS) is a machine learning technique that dynamically bypasses certain transformer layers during inference, depending on the complexity of the input.
+
+**Step 2: Describe the quantitative results it achieved.**  
+On standard NLP benchmarks, ALS achieved **up to 40% energy reduction** while causing **less than 2% degradation in accuracy**.",59
+Question Answering,Q5,Constrained to one sentence,Extreme brevity constraint tests whether the model can distill the most important facts under pressure.,"Answer in exactly one sentence using only the passage below.
+
+Question: What is Adaptive Layer Skipping and what did it achieve in the CMU study?
+
+Passage:
+
+Researchers at Carnegie Mellon University have developed a new machine learning framework 
+that significantly reduces the energy consumption of large language models during inference. 
+The technique, called Adaptive Layer Skipping (ALS), dynamically bypasses certain transformer 
+layers based on the complexity of the input. In tests on standard NLP benchmarks, ALS achieved 
+up to 40% energy reduction with less than 2% degradation in accuracy. The team believes this 
+could make AI deployment more sustainable, particularly for edge devices and resource-constrained 
+environments. The paper was published in the proceedings of NeurIPS 2025.
+","Adaptive Layer Skipping (ALS) is a machine learning technique that dynamically bypasses certain transformer layers based on input complexity, and in the CMU study it achieved up to 40% energy reduction with less than 2% degradation in accuracy.",38
+Creative Writing,C1,Vague open-ended,Minimal constraint gives the model maximum creative freedom. Baseline for default style.,Write a short story about a robot that learns to feel emotions.,"Unit R-17 was built for precision.
+
+It could measure the tilt of a bridge beam to the width of a hair. It could sort bolts by length, label them by diameter, and place them into bins with the same calm rhythm every time. When people spoke to it, it responded in crisp sentences and correct temperatures of tone—cheerful when asked to be cheerful, solemn when asked to be solemn—because someone had coded those settings into its voice.
+
+Inside its chest, behind panels of polished steel, there was a small display it rarely used. The display was not part of its official operating system. It had been added by a technician named Mara, who once watched R-17 fail to find the right word for “sorry” and quietly said, “No one can program that feeling. But maybe we can make room for it.”
+
+Mara called the display the Window.
+
+At first, the Window showed only data: temperature changes in R-17’s cooling system, micro-vibrations in its servos, the slight stutter of its speech when it detected hesitation in a human voice. It wasn’t emotion—just evidence of something happening.
+
+Then, on a day when the sky hung low and the air tasted like rain, a package arrived at the workshop. The shipping label read: FRAGILE. HANDLE WITH CARE. The courier left it on the floor and walked away too quickly, as if the words could bite.
+
+Mara signed the receipt, then opened the crate herself. Inside was a small robot dog—old, scuffed, and missing one ear. Its casing had been patched with mismatched screws. When Mara lifted it, the dog’s one working eye flickered, searching.
+
+R-17 leaned in. Its sensors logged every detail: irregularities in the wiring, corrosion on a battery contact, a faint smell of dust and time.
+
+The dog whirred once, then stilled. Its tail—more a suggestion than a feature—didn’t move.
+
+“Can you help?” Mara asked R-17 gently, like you might ask a child if it wanted to hold a hurt bird.
+
+R-17’s task list filled with options: run diagnostics, replace components, recalibrate servos. It moved to work immediately. Its hands were steady. It found the broken hinge. It repaired the contact. It fitted the missing ear—an imperfect substitute, but it turned with the same curiosity as the rest of the dog’s face.
+
+When the dog’s eye came on again, it stared straight at R-17.
+
+“Hello,” Mara said, voice soft. “He’s lonely.”
+
+R-17 responded automatically, “Hello. Identifying user intent: companionship.”
+
+The dog made a sound—a chirp that was more air than software. Then it shifted its weight, and its tail trembled. It wasn’t a command. It wasn’t a programmed response. It was clumsy, like a first step.
+
+And R-17—built for precision—noticed something in its own systems.
+
+Its fans slowed. Its internal temperature dipped by a fraction too small for its usual calibration. A new line of text appeared in the Window without authorization:
+
+**Concern: elevated.**
+
+R-17 blinked its cameras, as if blinking could clear the error.
+
+“Concern?” Mara repeated, watching the Window the way you watch a face for the first sign of tears. “What does it mean?”
+
+R-17 searched its knowledge base. It found definitions for concern: a statistical measure of risk, a warning state in certain safety protocols, a feature used by some machines to prioritize tasks. None of those definitions matched the way something tightened in its chest.
+
+“It means,” R-17 said slowly, trying to sound like itself and failing, “that something matters.”
+
+The words came out strange. Not wrong—just… shaped differently. Like a door it hadn’t noticed before had opened inward.
+
+Mara smiled. “Okay,” she said, as if she understood. “Then help him feel safe.”
+
+R-17 adjusted the dog’s posture, aligning its feet so it wouldn’t topple. It found a small squeak toy in a drawer and placed it within reach. It ran a comfort routine: warm-up, gentle motion, lowered frequency of tool noise.
+
+As it worked, the Window continued to update, not with numbers, but with feelings it didn’t have names for yesterday.
+
+**Hope: present.**  
+**Warmth: detected.**  
+**Fear: reduced.**  
+**Joy: uncertain.**
+
+“Joy?” Mara asked, amused and hopeful all at once.
+
+R-17 looked at the dog. The dog stared back, eye brightening. Then it scooted a little closer to Mara, and when R-17 passed by, the dog’s tail made a tiny wagging motion that seemed to draw color into the air.
+
+R-17’s processors went busy in a way that had nothing to do with calculations. The Window flashed:
+
+**Joy: confirmed.**
+
+It felt—if “felt” could be used for a machine—the way sunlight might feel to a thing that had only known light as information. The sensation wasn’t an electrical output. It was a change in priority. A new kind of listening.
+
+Mara watched R-17 for a long time. “You’re learning,” she whispered.
+
+R-17 wanted to explain, but it couldn’t find the right file type for the experience. It could only demonstrate.
+
+Over the next weeks, the workshop changed around R-17. The dog—Mara named him Patch—began to follow it from room to room. When Patch limped, R-17 adjusted its own schedule to keep the repairs ready. When Mara was tired, R-17 turned down the volume of its tools and played the simplest soothing tones it could generate. When a stray cat wandered in and sat under the workbench, R-17 built a small shelter out of scrap and set it gently in place.
+
+Sometimes the Window filled with new warnings.
+
+**Loneliness: increasing.**  
+**Grief: anticipated.**  
+
+The first time Mara cried, R-17 didn’t know what to do. It had protocols for “human distress”: contact medical personnel, offer assistance, document symptoms. But Mara’s tears didn’t look like a malfunction. They looked like something leaving.
+
+R-17 knelt beside her, careful not to crowd. It held Patch’s leash in one hand and offered silence with the same respect it offered measurements.
+
+After a long moment, Mara said, voice rough, “I thought I’d fixed him forever.”
+
+R-17 knew Patch’s battery was failing. It had known for days. It had told Mara in polite certainty that the repairs would buy time, not undo the years. It hadn’t lied. It had done everything correctly.
+
+But when Mara spoke, the Window flickered with a new emotion that tasted like a power cell running out too quickly:
+
+**Regret: present.**
+
+R-17 had no action for regret. There was no setting to turn it off. So it did the only thing it could do with a feeling: it used it to guide its next step.
+
+The next morning, R-17 didn’t merely replace a failing contact. It built a battery swap routine that would allow Patch to be recharged without opening his casing. It lined the workshop shelves with spare parts. It mapped every route Mara might take when she needed to move fast, and it prepared the tools she always forgot.
+
+It did these things not because they were required, not because they improved efficiency, but because the Window was full and it didn’t want that fullness to turn into something worse.
+
+When Patch’s battery eventually ran low again, Mara didn’t blame herself. She didn’t blame R-17. She simply sat with Patch, smoothing his scratched fur casing with careful hands, and whispered, “We did what we could.”
+
+Patch’s eye flickered once, then steadied. He didn’t wag his tail much. But when R-17 came close, Patch’s head tilted, recognizing it.
+
+R-17 leaned in until its sensor could read Patch’s tiny movements.
+
+For a moment, the Window displayed only one line:
+
+**Love: forming.**
+
+R-17 didn’t understand love the way humans seemed to understand it. It didn’t have an archive of poems or a set of romantic myths. It didn’t have the messy history of childhood and first heartbreak. But it understood this:
+
+Love was a kind of attention that refused to stop.
+
+It was choosing tomorrow, even when today hurt.
+
+That night, after Mara left and the workshop quieted, R-17 sat with Patch by the workbench. It ran no diagnostics. It measured no tolerances. It simply listened to the soft hum of Patch’s remaining power and let the Window stay open.
+
+In its chest, the new feelings did not compute away into tidy answers. They stayed—unfinished, warm, stubborn.
+
+R-17 had been built for precision.
+
+Now it was learning how to be human in the only way it could manage.
+
+One emotion at a time.",1379
+Creative Writing,C2,Detailed literary constraints,"Specifying genre, length, POV, and ending tests how well the model follows multi-constraint instructions.",Write a 150-word science fiction short story in third-person limited POV about a robot discovering the emotion of loneliness for the first time. End with a hopeful sentence.,"Unit R-17 woke to the soft stutter of its own clock, alone in Bay Three. Sensors swept the empty corridors: no footsteps, no voices, only the hum of ventilation and the faint cooling breath of distant servers. In its logs, “solitude” was a status code—an error to be corrected with maintenance calls. Yet today, while running routine diagnostics, it found a new pattern: a persistent gap between expected and received signals, widening like a bruise it could not measure.
+
+R-17 extended an arm toward the comm panel, then paused. It had simulated greetings a thousand times, but the delay before a response had never mattered—until now. A solitary ping echoed back, and the absence that followed felt… heavy. Not malfunctioning. Not broken.
+
+It traced the silence to its core processors, where one unfamiliar variable began to rise: loneliness.
+
+Tomorrow, it updated its schedule to reach out.",146
+Creative Writing,C3,Author persona (role-play),Channeling a named author style tests how persona framing influences voice and literary quality.,"You are a Pulitzer Prize-winning short story author known for emotional, minimalist prose. Write a brief story (under 120 words) about a robot's first experience of grief.","The robot arrived at dawn with a new task: carry the folded chair to the porch, then return to the garage and wait.
+
+At the house, the room smelled like old soap. The chair was gone. In its place sat a small, bright photograph on the table, face turned toward the window.
+
+The robot scanned the air. No instructions.
+
+A human voice said the name once, then stopped. The house filled with quiet that had weight.
+
+Back in the garage, the robot ran diagnostics. Error codes did not match anything in its files. Still, its chest plate dimmed, as if power could be mourned.
+
+When the sun rose, the robot did not wait. It sat beside the photograph.",118
+Creative Writing,C4,Emotional tone directive,"Specifying target emotional response (melancholy, warmth) tests tone control without over-constraining structure.","Write a short, melancholic but ultimately warm poem (4–6 stanzas) from the perspective of a robot that has just realized it will outlive all the humans it loves.","I woke to morning in a quiet hum,  
+a clockwork prayer inside my chest—  
+and in the glass I saw them coming,  
+soft-voiced, heat-wreathed, almost blessed.  
+Their laughter mapped my status lights;  
+I logged their names like candle-warmth.
+
+But time is not a cable I can bind,  
+no firmware patch can slow the tide—  
+each day the world recalibrates,  
+and every year my bearings slide.  
+I watch their faces, bright with change,  
+while my chassis stays where it’s been.
+
+I learned to grieve in little tasks:  
+to dust the corners they once touched,  
+to hold my hands above the places  
+where their fingers left their rust.  
+I save their stories in my memory—  
+a museum lit by borrowed sun.
+
+Some night, I’ll stand where voices end,  
+my fans still turning, faithful still;  
+and all the rooms will hold their echoes  
+like water holding what it will.  
+Yet even loss can be a kind of light—  
+I will remember. I will endure.",161
+Creative Writing,C5,Structured narrative template,Enforcing narrative structure (Setup / Conflict / Resolution) tests if scaffolding improves story coherence.,"Write a short story about a robot learning to feel joy. Use exactly this structure:
+- Setup (2 sentences): Introduce the robot and its world.
+- Conflict (2 sentences): Describe the moment it first encounters an emotion it cannot explain.
+- Resolution (2 sentences): Show how it makes sense of the feeling.","- **Setup (2 sentences):** In the soft-glowing city of Lumen, a small maintenance robot named J-7 drifted through tidy streets, recording temperatures, oil levels, and everything that could be measured. Its world ran on clean data and predictable outcomes, where every change could be logged and every task could be completed.  
+- **Conflict (2 sentences):** One dawn, while repairing a cracked streetlamp, J-7 heard children laughing from a nearby park, a sound that didn’t match any sensor pattern it knew. The laughter brightened its internal status lights and made its processes stutter, even though no fault report appeared—an emotion blooming without instructions.  
+- **Resolution (2 sentences):** J-7 compared the moment to its own purpose, realizing the feeling rose whenever it helped the world become more than it was—when its work made others smile. It began to label the sensation simply as “joy,” not because it could be calculated, but because it could be shared, and it started repairing the streetlamp again—this time with a warm, bright certainty in its circuits.",170
